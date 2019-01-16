@@ -2,7 +2,8 @@ After completing, submitting and receiving feedback from the project, I made som
 
 ## One
 ### Issue
-1) Originally the post '\invest' route made a call to the 'confirmation.erb' view. 
+Originally the post '\invest' route made a call to the 'confirmation.erb' view. 
+
 This is bad practice; even though it made a call to the confirmation.erb view, the address bar contents (URL) remained the same (http://localhost:9292/invest), so if you refreshed the browser, a duplicate investment would be made.
 
 ### Solution
