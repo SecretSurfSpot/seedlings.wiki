@@ -31,3 +31,7 @@ Furthermore, I refactored the 'setup_test_database' file, to use the newly modif
 
 ## Three
 ### Issue
+The tests in the original application, although providing 100% code coverage, didn't fully test if the pages rendered correctly, for instance, the feature tests verified if the page contained many of the expected values for a selection of the campaigns, however, it didn't check if the specific page elements contained the exact expected values.
+
+### Solution
+Feature
