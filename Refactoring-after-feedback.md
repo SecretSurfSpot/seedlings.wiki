@@ -1,4 +1,4 @@
-After completing, submitting and receiving feedback from the project, I made some changes:
+After completing, submitting and receiving feedback for the project, I made some changes:
 
 ## One
 ### Issue
@@ -14,5 +14,20 @@ To get over this issue I:
 - Modified the 'confirmation.erb' file to read the instance variables.
 - Finally, to aid security, I reset the session variables to nil.
 
+## Two
+### Issue
+Originally, the code used to populate the databases (in db/migrate dir) didn't adhere to DRY principles; with code repeated in the 'setup_test_database' (in the spec dir). In addition, one of the db/migrate (03_create_and_populate_tables) files had a class with a method that created AND populated database tables, breaking the SRP (single responsibility principle) 
 
+### Solution
+I refactored the db/migrate files, splitting the function in the '03_create_and_populate_tables' file into 2 different files:
+- 03_create_tables
+- 04_populate_tables
+ 
+In addition I created 2 modules (CampaignDetails & InvestmentDetails), which contained arrays of values used to populate the 'campaigns' and 'investments' tables, which were held in the files below:
+- campaign_array
+- investment_array
 
+Furthermore, I refactored the 'setup_test_database' file, to use the newly modified/created functions in the '03_create_tables' and '04_populate_tables' files.
+
+## Three
+### Issue
