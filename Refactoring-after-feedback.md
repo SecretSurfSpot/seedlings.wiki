@@ -40,4 +40,4 @@ I modified the features tests in 2 main areas:
 
 The Campaign class tests were also modified to validated expected values against the array values.
 
-Using the arrays in the modules for both populating the database (solution to Issue Two), and in the tests makes the code more robust and easier to test the exact expected values.   
+Using the arrays in the modules for both populating the database (solution to Issue Two), and in the tests makes the code cleaner and easier to test the exact expected values.   
