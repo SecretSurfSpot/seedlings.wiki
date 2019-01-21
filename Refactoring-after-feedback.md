@@ -34,4 +34,8 @@ Furthermore, I refactored the 'setup_test_database' file, to use the newly modif
 The tests in the original application, although providing 100% code coverage, didn't fully test if the pages rendered correctly, for instance, the feature tests verified if the page contained many of the expected values for a selection of the campaigns, however, it didn't check if the specific page elements contained the exact expected values.
 
 ### Solution
-Feature
+I modified the features tests in 2 main areas:
+- 1: Verified that the relevant page css elements contained the exact expected values.
+- 2: Use a 'each do' loop to iterate though each campaign 'li' element and validate it contained the relevant array value (the 'campaign_array' array held in the 'CampaignDetails' module).
+
+Using the arrays in the modules for both populating the database (solution to Issue Two), and in the tests makes the code more robust and easier to test the exact expected values.   
