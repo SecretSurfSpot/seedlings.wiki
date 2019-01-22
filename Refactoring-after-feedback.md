@@ -23,7 +23,7 @@ I refactored the db/migrate files, splitting the function in the '03_create_and_
 - 03_create_tables
 - 04_populate_tables
  
-In addition I created 2 modules (CampaignDetails & InvestmentDetails), which contained arrays of values used to populate the 'campaigns' and 'investments' tables, which were held in the files below:
+In addition I created 2 modules (CampaignDetails & InvestmentDetails), which contained arrays of values used to populate the 'campaigns' and 'investments' tables; the modules were held in the files below:
 - campaign_array
 - investment_array
 
