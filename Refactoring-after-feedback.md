@@ -16,18 +16,18 @@ To get over this issue I:
 
 ## Two
 ### Issue
-Originally, the code used to populate the databases (in db/migrate dir) didn't adhere to DRY principles; with code repeated in the 'setup_test_database' (in the spec dir). In addition, one of the db/migrate (03_create_and_populate_tables) files had a class with a method that created AND populated database tables, breaking the SRP (single responsibility principle) 
+Originally, the code used to populate the databases (in db/migrate dir) didn't adhere to DRY principles; with code repeated in the 'setup_test_database.rb' (in the spec dir). In addition, one of the db/migrate (03_create_and_populate_tables.rb) file had a class with a method that created AND populated database tables, breaking the SRP (single responsibility principle) 
 
 ### Solution
-I refactored the db/migrate files, splitting the function in the '03_create_and_populate_tables' file into 2 different files:
-- 03_create_tables
-- 04_populate_tables
+I refactored the db/migrate files, splitting the function in the '03_create_and_populate_tables.rb' file into 2 different files:
+- 03_create_tables.rb
+- 04_populate_tables.rb
  
 In addition I created 2 modules (CampaignDetails & InvestmentDetails), which contained arrays of values used to populate the 'campaigns' and 'investments' tables; the modules were held in the files below:
-- campaign_array
-- investment_array
+- campaign_array.rb
+- investment_array.rb
 
-Furthermore, I refactored the 'setup_test_database' file, to use the newly modified/created functions in the '03_create_tables' and '04_populate_tables' files.
+Furthermore, I refactored the 'setup_test_database' file, to use the newly modified/created functions in the '03_create_tables.rb' and '04_populate_tables.rb' files.
 
 ## Three
 ### Issue
@@ -36,8 +36,8 @@ The tests in the original application, although providing 100% code coverage, di
 ### Solution
 I modified the features tests in 2 main areas:
 - 1: Verified that the relevant page css elements contained the exact expected values.
-- 2: Use a 'each do' loop to iterate though each campaign 'li' element and validate it contained the relevant array value (the 'campaign_array' array held in the 'CampaignDetails' module).
+- 2: Use a 'each do' loop to iterate though each campaign 'li' element and validate it contained the relevant array value (the 'CAMPAIGN_ARRAY' array held in the 'CampaignDetails' module).
 
-The Campaign class tests were also modified - validating the page elements contained the expected values (expected values held in the campaign_array).
+The Campaign class tests were also modified - validating the page elements contained the expected values (expected values held in the CAMPAIGN_ARRAY array).
  
-Using the arrays in the modules for both populating the database (solution to Issue Two), and in the tests makes the code cleaner and easier to test the exact expected values.   
+Using the arrays in the modules for both populating the database (solution to Issue Two), and in the aforementioned tests makes the code cleaner as well as easier to test the exact expected values.   
