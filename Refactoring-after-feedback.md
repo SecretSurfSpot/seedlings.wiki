@@ -38,6 +38,6 @@ I modified the features tests in 2 main areas:
 - 1: Verified that the relevant page css elements contained the exact expected values.
 - 2: Use a 'each do' loop to iterate though each campaign 'li' element and validate it contained the relevant array value (the 'campaign_array' array held in the 'CampaignDetails' module).
 
-The Campaign class tests were also modified to validated expected values against the array values.
-
+The Campaign class tests were also modified - validating the page elements contained the expected values (expected values held in the campaign_array).
+ 
 Using the arrays in the modules for both populating the database (solution to Issue Two), and in the tests makes the code cleaner and easier to test the exact expected values.   
